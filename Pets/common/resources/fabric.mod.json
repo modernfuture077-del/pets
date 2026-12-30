@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "pets",
+  "version": "1.0.0",
+  "name": "Pets",
+  "description": "Маленькие цветные питомцы у ног игрока. Клавиша O.",
+  "environment": "client",
+  "entrypoints": { "client": ["pets.PetsClient"] },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "${mc}",
+    "fabric-api": "*",
+    "java": ">=21"
+  }
+}

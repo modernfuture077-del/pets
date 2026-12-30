@@ -1,0 +1,21 @@
+plugins {
+    id 'fabric-loom' version '1.14-SNAPSHOT' apply false
+}
+
+subprojects {
+    apply plugin: 'fabric-loom'
+
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+    }
+
+    // Общий код для обеих версий
+    sourceSets.main.java.srcDir rootProject.file('common/java')
+    sourceSets.main.resources.srcDir rootProject.file('common/resources')
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 21
+    }
+}
